@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-void text-white antialiased font-sans selection:bg-white/20 overflow-x-hidden;
+  }
+
+  /* Custom Scrollbar for Chrome/Edge/Safari */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-void;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-text {
+    @apply text-white/40 uppercase tracking-[0.1em] text-[10px];
+  }
+
+  /* Text Hierarchies */
+  .text-primary {
+    @apply text-white font-medium;
+  }
+
+  .text-subtle {
+    @apply text-white/60 font-medium;
+    /* Secondary text */
+  }
+
+  .text-muted {
+    @apply text-white/40;
+    /* Tertiary/Meta text */
+  }
+}
