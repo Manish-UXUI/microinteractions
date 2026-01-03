@@ -1,5 +1,4 @@
-
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import InteractionCard from './InteractionCard';
 
@@ -109,47 +108,43 @@ const interactions = [
 ];
 
 const Grid = ({ onSelect, activeCategory }) => {
+    const [isInitialLoad, setIsInitialLoad] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsInitialLoad(false);
+        }, 3200);
+        return () => clearTimeout(timer);
+    }, []);
+
     const filteredInteractions = activeCategory === 'all'
         ? interactions
         : interactions.filter(item => item.type === activeCategory);
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.08,
-                delayChildren: 0.1
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30, scale: 0.95 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            transition: { type: 'spring', stiffness: 200, damping: 20 }
-        }
-    };
 
     return (
         <section className="px-6 md:px-16 pt-4 pb-48 max-w-[1800px] mx-auto">
             <LayoutGroup>
                 <motion.div
                     layout
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10"
                 >
                     <AnimatePresence mode="popLayout">
-                        {filteredInteractions.map((item) => (
+                        {filteredInteractions.map((item, index) => (
                             <motion.div
                                 key={item.id}
                                 layout
-                                variants={itemVariants}
+                                initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                    scale: 1,
+                                    transition: {
+                                        type: 'spring',
+                                        stiffness: 200,
+                                        damping: 20,
+                                        delay: isInitialLoad ? 2.8 + (index * 0.05) : 0
+                                    }
+                                }}
                                 exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                             >
                                 <InteractionCard

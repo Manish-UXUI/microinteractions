@@ -69,10 +69,11 @@ const Hero = () => {
             <div className="relative z-10 flex flex-col items-center mt-8">
 
                 {/* Release Badge - Modern SaaS trend */}
+                {/* Release Badge - Modern SaaS trend */}
                 <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.5, delay: 2.5 }}
                     className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-white/60 mb-6 hover:bg-white/[0.08] hover:border-white/15 transition-all duration-300 cursor-pointer"
                 >
                     <Sparkles size={10} className="text-yellow-300/80" />
@@ -83,7 +84,7 @@ const Hero = () => {
                 {/* Hero Title - Gradient Typewriter */}
                 <h1 className="text-6xl md:text-8xl font-bold tracking-[-0.03em] mb-4">
                     <span className="bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
-                        <Typewriter text="Motion Primitives." delay={0.2} />
+                        <Typewriter text="Motion Primitives." delay={0.1} />
                     </span>
                 </h1>
 
@@ -91,8 +92,8 @@ const Hero = () => {
                 <motion.div
                     className="text-lg md:text-xl text-white/40 max-w-xl font-light leading-relaxed flex flex-col items-center gap-1"
                 >
-                    <Typewriter text="A curated museum of high-fidelity UI patterns." delay={1.2} speed={0.02} />
-                    <Typewriter text="Built with Framer Motion for the next generation of web apps." delay={2.2} speed={0.02} />
+                    <Typewriter text="A curated museum of high-fidelity UI patterns." delay={1.0} speed={0.015} />
+                    <Typewriter text="Built with Framer Motion for the next generation of web apps." delay={1.8} speed={0.015} />
                 </motion.div>
             </div>
 

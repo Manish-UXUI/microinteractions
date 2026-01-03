@@ -13,7 +13,7 @@ export default function CategoryFilter({ activeCategory, onCategoryChange }) {
         <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 2.6 }}
             className="flex justify-center px-4 pt-4 pb-16"
         >
             {/* The Dock - Frosted glass navigation with subtle glow */}
