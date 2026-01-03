@@ -14,7 +14,7 @@ export default function CategoryFilter({ activeCategory, onCategoryChange }) {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex justify-center px-4 py-8"
+            className="flex justify-center px-4 pt-4 pb-16"
         >
             {/* The Dock - Frosted glass navigation with subtle glow */}
             <div className="relative flex items-center justify-center flex-wrap gap-1.5 p-2 rounded-full bg-white/[0.05] border border-white/10 backdrop-blur-xl shadow-2xl shadow-black/20">

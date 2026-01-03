@@ -15,8 +15,11 @@ import AgentTimeline from './AgentTimeline';
 import AgentTransparency from './AgentTransparency';
 import GhostwriterAgent from './GhostwriterAgent';
 import MorphingOmniSearch from './MorphingOmniSearch';
+import AiDesignReviewer from './AiDesignReviewer';
+import AgentPersonaDeck from './AgentPersonaDeck';
+import SentientCore from './SentientCore';
 
-const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 14 }) => {
+const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
     const canGoPrev = selectedId > 0;
     const canGoNext = selectedId < totalItems - 1;
 
@@ -114,6 +117,12 @@ const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 14 }) => {
                                         <GhostwriterAgent />
                                     ) : selectedId === 13 ? (
                                         <MorphingOmniSearch />
+                                    ) : selectedId === 14 ? (
+                                        <AiDesignReviewer />
+                                    ) : selectedId === 15 ? (
+                                        <AgentPersonaDeck />
+                                    ) : selectedId === 16 ? (
+                                        <SentientCore />
                                     ) : (
                                         <div className="flex flex-col items-center gap-4">
                                             <div className="w-32 h-32 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">

@@ -2,9 +2,48 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
+const letterVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: { opacity: 1, y: 0 }
+};
+
+const Typewriter = ({ text, delay = 0, speed = 0.05, className }) => {
+    // Split text into characters
+    const characters = Array.from(text);
+
+    const container = {
+        hidden: { opacity: 0 },
+        visible: (i = 1) => ({
+            opacity: 1,
+            transition: { staggerChildren: speed, delayChildren: delay }
+        })
+    };
+
+    return (
+        <motion.div
+            style={{ display: 'inline-block' }}
+            variants={container}
+            initial="hidden"
+            animate="visible"
+            className={className}
+        >
+            {characters.map((char, index) => (
+                <motion.span
+                    variants={letterVariants}
+                    key={index}
+                    style={{ display: 'inline-block', whiteSpace: 'pre' }}
+                    transition={{ type: "spring", damping: 12, stiffness: 100 }}
+                >
+                    {char}
+                </motion.span>
+            ))}
+        </motion.div>
+    );
+};
+
 const Hero = () => {
     return (
-        <section className="relative w-full min-h-[60vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <section className="relative w-full min-h-[50vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
 
             {/* --- AMBIENT BACKGROUND EFFECTS --- */}
 
@@ -41,28 +80,20 @@ const Hero = () => {
                     <ArrowRight size={10} className="opacity-50 group-hover:opacity-70 group-hover:translate-x-0.5 transition-all duration-300" />
                 </motion.div>
 
-                {/* Hero Title - Gradient text reflecting spotlight */}
-                <motion.h1
-                    initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-6xl md:text-8xl font-bold tracking-[-0.03em] mb-4"
-                >
+                {/* Hero Title - Gradient Typewriter */}
+                <h1 className="text-6xl md:text-8xl font-bold tracking-[-0.03em] mb-4">
                     <span className="bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
-                        Motion Primitives.
+                        <Typewriter text="Motion Primitives." delay={0.2} />
                     </span>
-                </motion.h1>
+                </h1>
 
-                {/* Subtitle - Softer, more refined */}
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-lg md:text-xl text-white/40 max-w-xl font-light leading-relaxed"
+                {/* Subtitle - Word-based reveal */}
+                <motion.div
+                    className="text-lg md:text-xl text-white/40 max-w-xl font-light leading-relaxed flex flex-col items-center gap-1"
                 >
-                    A curated museum of high-fidelity UI patterns. <br className="hidden md:block" />
-                    Built with Framer Motion for the next generation of web apps.
-                </motion.p>
+                    <Typewriter text="A curated museum of high-fidelity UI patterns." delay={1.2} speed={0.02} />
+                    <Typewriter text="Built with Framer Motion for the next generation of web apps." delay={2.2} speed={0.02} />
+                </motion.div>
             </div>
 
             {/* Subtle bottom fade for smooth transition to content */}

@@ -50,7 +50,7 @@ const interactions = [
         id: 7,
         title: 'Chat Bubbles',
         type: 'CHAT',
-        thumbnail: 'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?q=80&w=1920&auto=format&fit=crop'
+        thumbnail: '/thumbnails/chat_bubbles.png'
     },
     {
         id: 8,
@@ -88,6 +88,24 @@ const interactions = [
         type: 'INTERACTION',
         thumbnail: '/thumbnails/morphing_omni_search.png'
     },
+    {
+        id: 14,
+        title: 'AI Design Reviewer',
+        type: 'AGENT',
+        thumbnail: '/thumbnails/ai_design_reviewer.png'
+    },
+    {
+        id: 15,
+        title: 'Persona Deck',
+        type: 'AGENT',
+        thumbnail: '/thumbnails/persona_deck.png'
+    },
+    {
+        id: 16,
+        title: 'Sentient Core',
+        type: 'AGENT',
+        thumbnail: '/thumbnails/sentient_core.png'
+    },
 ];
 
 const Grid = ({ onSelect, activeCategory }) => {
@@ -95,22 +113,44 @@ const Grid = ({ onSelect, activeCategory }) => {
         ? interactions
         : interactions.filter(item => item.type === activeCategory);
 
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.08,
+                delayChildren: 0.1
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { opacity: 0, y: 30, scale: 0.95 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: { type: 'spring', stiffness: 200, damping: 20 }
+        }
+    };
+
     return (
-        <section className="px-4 md:px-12 pb-32 max-w-[1600px] mx-auto">
+        <section className="px-6 md:px-16 pt-4 pb-48 max-w-[1800px] mx-auto">
             <LayoutGroup>
                 <motion.div
                     layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10"
                 >
                     <AnimatePresence mode="popLayout">
                         {filteredInteractions.map((item) => (
                             <motion.div
                                 key={item.id}
                                 layout
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                                variants={itemVariants}
+                                exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                             >
                                 <InteractionCard
                                     id={item.id}
@@ -158,6 +198,18 @@ const Grid = ({ onSelect, activeCategory }) => {
                                                 <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-white/40 text-[10px]">+</div>
                                                 <span className="text-[10px] text-white/30">Message Agent...</span>
                                                 <div className="w-4 h-4 rounded-full bg-white/10" />
+                                            </div>
+                                        </div>
+                                    )}
+                                    {item.id === 3 && (
+                                        <div className="flex flex-col items-center justify-center gap-2 h-full">
+                                            <div className="flex justify-center items-center -space-x-4">
+                                                <div className="w-10 h-14 rounded-lg bg-blue-500/20 border border-blue-500/30 transform -rotate-12 origin-bottom-right" />
+                                                <div className="w-10 h-14 rounded-lg bg-amber-500/20 border border-amber-500/30 transform -rotate-6 z-10" />
+                                                <div className="w-10 h-14 rounded-lg bg-emerald-500/20 border border-emerald-500/30 transform rotate-6 origin-bottom-left" />
+                                            </div>
+                                            <div className="w-20 h-4 rounded-full bg-white/10 border border-white/5 flex items-center px-2 shadow-lg backdrop-blur-md">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
                                             </div>
                                         </div>
                                     )}
@@ -293,13 +345,49 @@ const Grid = ({ onSelect, activeCategory }) => {
                                             </div>
                                         </div>
                                     )}
+                                    {item.id === 14 && (
+                                        <div className="flex items-center justify-center h-full relative">
+                                            <div className="w-16 h-20 bg-white/10 rounded border border-white/10 relative">
+                                                <div className="absolute top-2 left-2 w-8 h-8 rounded-full border border-purple-500 bg-purple-500/20 flex items-center justify-center">
+                                                    <span className="text-[8px] text-purple-200">1</span>
+                                                </div>
+                                                <div className="absolute bottom-4 right-2 w-6 h-6 rounded-full border border-purple-500/50 bg-purple-500/10 flex items-center justify-center">
+                                                    <span className="text-[6px] text-purple-200/50">2</span>
+                                                </div>
+                                            </div>
+                                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-0.5 bg-purple-500/50 blur-md animate-pulse" />
+                                        </div>
+                                    )}
+                                    {item.id === 15 && (
+                                        <div className="flex flex-col items-center justify-center gap-2 h-full">
+                                            <div className="w-16 h-20 bg-[#222] border-t border-l border-white/20 rounded-lg transform -rotate-12 translate-y-2 shadow-xl" />
+                                            <div className="flex gap-1.5 p-1.5 rounded-full bg-white/10 border border-white/5 backdrop-blur-sm">
+                                                <div className="w-4 h-4 rounded-full bg-blue-500/50" />
+                                                <div className="w-4 h-4 rounded-full bg-white/10" />
+                                                <div className="w-4 h-4 rounded-full bg-white/10" />
+                                            </div>
+                                        </div>
+                                    )}
+                                    {item.id === 16 && (
+                                        <div className="flex items-center justify-center h-full">
+                                            <div className="relative w-24 h-24 flex items-center justify-center">
+                                                <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-gray-700 to-black animate-spin-slow opacity-80 backdrop-blur-sm" />
+                                                <div className="absolute inset-0 flex items-center justify-center">
+                                                    <div className="w-8 h-8 rounded-full bg-purple-500/30 blur-md animate-pulse" />
+                                                </div>
+                                                <div className="absolute inset-0 flex items-center justify-center">
+                                                    <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
                                 </InteractionCard>
                             </motion.div>
                         ))}
                     </AnimatePresence>
                 </motion.div>
-            </LayoutGroup>
-        </section>
+            </LayoutGroup >
+        </section >
     );
 };
 export default Grid;

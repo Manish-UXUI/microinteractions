@@ -29,7 +29,7 @@ function App() {
         <Grid onSelect={setSelectedId} activeCategory={activeCategory} />
       </motion.main>
 
-      <Header />
+      {/* <Header /> */}
       <StageModal
         selectedId={selectedId}
         onClose={() => setSelectedId(null)}
