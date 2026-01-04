@@ -99,7 +99,7 @@ export default function SentientCore() {
                 <motion.div
                     layout
                     onClick={state === 'idle' ? startListening : reset}
-                    className="relative w-64 h-64 cursor-pointer group"
+                    className="relative w-48 h-48 sm:w-64 sm:h-64 cursor-pointer group"
                     animate={{
                         scale: state === 'listening' ? 1.1 : state === 'processing' ? 0.8 : 1,
                         rotate: state === 'processing' ? 360 : 0
@@ -176,7 +176,7 @@ export default function SentientCore() {
                             layout
                             initial={{ opacity: 0, scale: 0.9, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                            className="relative w-[400px] bg-[#111] border border-white/10 rounded-2xl p-6 shadow-2xl flex flex-col gap-4"
+                            className="relative w-[90vw] max-w-[400px] bg-[#111] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col gap-4"
                         >
                             <div className="flex items-center gap-3 border-b border-white/5 pb-4">
                                 <div className="p-2 rounded-lg bg-purple-500/20 text-purple-400">
@@ -202,8 +202,8 @@ export default function SentientCore() {
                 </div>
             </div>
 
-            {/* Footer Hint */}
-            <div className="absolute bottom-8 text-xs text-white/20 font-mono">
+            {/* Footer Hint - Hidden on mobile to avoid nav overlap */}
+            <div className="absolute bottom-8 text-xs text-white/20 font-mono hidden sm:block">
                 RARE.AI // VISUAL CORE v1.0
             </div>
 

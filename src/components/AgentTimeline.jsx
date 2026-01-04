@@ -235,41 +235,36 @@ export default function AgentTimeline() {
                 </AnimatePresence>
             </div>
 
-            {/* Controls */}
+            {/* Controls - Top Right */}
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="absolute bottom-8 flex gap-3"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 flex gap-2"
             >
+                {visibleCount > 0 && !isPlaying && (
+                    <button
+                        onClick={resetAnimation}
+                        className="flex items-center gap-2 p-2 sm:px-3 sm:py-2 rounded-full bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                    >
+                        <RotateCcw size={16} />
+                    </button>
+                )}
                 <button
                     onClick={startAnimation}
                     disabled={isPlaying}
                     className={`
-            flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm transition-all
+            flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full font-medium text-xs sm:text-sm transition-all
             ${isPlaying
                             ? 'bg-white/5 text-white/30 cursor-not-allowed'
                             : 'bg-white text-black hover:bg-gray-200'
                         }
           `}
                 >
-                    <Play size={16} fill={isPlaying ? 'transparent' : 'black'} />
-                    {visibleCount === 0 ? 'Start Agent' : 'Replay'}
+                    <Play size={14} fill={isPlaying ? 'transparent' : 'black'} />
+                    <span className="hidden sm:inline">{visibleCount === 0 ? 'Start Agent' : 'Replay'}</span>
+                    <span className="sm:hidden">{visibleCount === 0 ? 'Start' : 'Play'}</span>
                 </button>
-
-                {visibleCount > 0 && !isPlaying && (
-                    <button
-                        onClick={resetAnimation}
-                        className="flex items-center gap-2 px-4 py-3 rounded-full bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-colors"
-                    >
-                        <RotateCcw size={16} />
-                    </button>
-                )}
             </motion.div>
-
-            {/* Helper Text */}
-            <p className="absolute bottom-20 text-[10px] text-white/20 uppercase tracking-widest font-mono">
-                Agents inhabit platforms natively
-            </p>
         </div>
     );
 }

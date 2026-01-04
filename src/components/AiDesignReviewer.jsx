@@ -163,21 +163,22 @@ export default function AiDesignReviewer() {
             </div>
 
 
-            {/* --- CONTROL BAR (Floating) --- */}
-            <div className="absolute bottom-6 md:bottom-12 flex gap-4 z-50">
+            {/* --- CONTROL BAR (Top Right) --- */}
+            <div className="absolute top-4 right-4 sm:top-6 sm:right-6 flex gap-2 z-50">
                 <AnimatePresence mode="wait">
                     {status === 'idle' && (
                         <motion.button
                             key="start"
                             layout
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
+                            exit={{ opacity: 0, y: -10 }}
                             onClick={startReview}
-                            className="flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-medium hover:bg-gray-200 transition-colors shadow-lg shadow-white/5"
+                            className="flex items-center gap-2 px-4 sm:px-5 py-2 bg-white text-black rounded-full font-medium text-sm hover:bg-gray-200 transition-colors shadow-lg shadow-white/5"
                         >
-                            <Sparkles size={16} />
-                            <span>AI Review</span>
+                            <Sparkles size={14} />
+                            <span className="hidden sm:inline">AI Review</span>
+                            <span className="sm:hidden">Review</span>
                         </motion.button>
                     )}
 
@@ -185,14 +186,15 @@ export default function AiDesignReviewer() {
                         <motion.button
                             key="fix"
                             layout
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
+                            exit={{ opacity: 0, y: -10 }}
                             onClick={handleFix}
-                            className="flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-full font-medium hover:bg-purple-500 transition-colors shadow-lg shadow-purple-900/20"
+                            className="flex items-center gap-2 px-4 sm:px-5 py-2 bg-purple-600 text-white rounded-full font-medium text-sm hover:bg-purple-500 transition-colors shadow-lg shadow-purple-900/20"
                         >
-                            <Sparkles size={16} />
-                            <span>Fix Issues (3)</span>
+                            <Sparkles size={14} />
+                            <span className="hidden sm:inline">Fix Issues (3)</span>
+                            <span className="sm:hidden">Fix (3)</span>
                         </motion.button>
                     )}
 
@@ -204,10 +206,11 @@ export default function AiDesignReviewer() {
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.9 }}
                             onClick={reset}
-                            className="flex items-center gap-2 px-6 py-3 bg-[#1a1a1a] text-white border border-white/10 rounded-full font-medium hover:bg-white/10 transition-colors"
+                            className="flex items-center gap-2 px-4 sm:px-5 py-2 bg-[#1a1a1a] text-white border border-white/10 rounded-full font-medium text-sm hover:bg-white/10 transition-colors"
                         >
-                            <ArrowRight size={16} />
-                            <span>Next Design</span>
+                            <ArrowRight size={14} />
+                            <span className="hidden sm:inline">Next Design</span>
+                            <span className="sm:hidden">Next</span>
                         </motion.button>
                     )}
                 </AnimatePresence>

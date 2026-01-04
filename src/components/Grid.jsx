@@ -122,11 +122,11 @@ const Grid = ({ onSelect, activeCategory }) => {
         : interactions.filter(item => item.type === activeCategory);
 
     return (
-        <section className="px-6 md:px-16 pt-4 pb-48 max-w-[1800px] mx-auto">
+        <section className="px-4 sm:px-6 md:px-16 pt-2 sm:pt-4 pb-24 sm:pb-48 max-w-[1800px] mx-auto">
             <LayoutGroup>
                 <motion.div
                     layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10"
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 md:gap-10"
                 >
                     <AnimatePresence mode="popLayout">
                         {filteredInteractions.map((item, index) => (

@@ -19,6 +19,27 @@ import AiDesignReviewer from './AiDesignReviewer';
 import AgentPersonaDeck from './AgentPersonaDeck';
 import SentientCore from './SentientCore';
 
+// Item titles for the header
+const ITEM_TITLES = [
+    'Pixel Perfect Widget',
+    'Dynamic Island',
+    'Morphing Receipt',
+    'Skill Deck',
+    'Magnetic Dock',
+    'Liquid Toggle',
+    '@Mention',
+    'Chat Bubbles',
+    'Radial Menu',
+    'Agent Feedback',
+    'Agent Timeline',
+    'Agent Transparency',
+    'Ghostwriter Agent',
+    'Morphing Omni-Search',
+    'AI Design Reviewer',
+    'Persona Deck',
+    'Sentient Core'
+];
+
 const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
     const canGoPrev = selectedId > 0;
     const canGoNext = selectedId < totalItems - 1;
@@ -32,6 +53,9 @@ const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
         e.stopPropagation();
         if (canGoNext) onNavigate(selectedId + 1);
     };
+
+    const currentTitle = selectedId !== null ? ITEM_TITLES[selectedId] || `Item ${selectedId + 1}` : '';
+
     return (
         <AnimatePresence>
             {selectedId !== null && (
@@ -45,25 +69,15 @@ const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
                         className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md"
                     />
 
-                    {/* Modal Container */}
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 pointer-events-none">
-                        <motion.div
-                            layoutId={`card-${selectedId}`}
-                            className="w-full max-w-6xl aspect-[16/9] bg-void-surface rounded-3xl border border-white/10 overflow-hidden pointer-events-auto flex flex-col relative shadow-2xl shadow-black"
-                        >
-                            {/* Close Button */}
-                            <button
-                                onClick={onClose}
-                                className="absolute top-6 right-6 p-2 rounded-full bg-black/20 hover:bg-white/10 text-white/50 hover:text-white transition-colors z-20"
-                            >
-                                <X size={20} />
-                            </button>
+                    {/* Full Screen Container - Flex layout for navigation outside modal */}
+                    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center pointer-events-none">
 
-                            {/* Navigation Arrows */}
+                        {/* Desktop Side Navigation - Outside Modal */}
+                        <div className="hidden sm:flex absolute inset-y-0 left-0 right-0 items-center justify-between px-2 md:px-4 pointer-events-none z-50">
                             <button
                                 onClick={handlePrev}
                                 disabled={!canGoPrev}
-                                className={`absolute left-6 top-1/2 -translate-y-1/2 p-3 rounded-full glass-panel z-20 transition-all ${canGoPrev
+                                className={`p-3 md:p-4 rounded-full glass-panel transition-all pointer-events-auto ${canGoPrev
                                     ? 'hover:bg-white/20 text-white hover:scale-110'
                                     : 'opacity-30 cursor-not-allowed text-white/30'
                                     }`}
@@ -74,7 +88,7 @@ const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
                             <button
                                 onClick={handleNext}
                                 disabled={!canGoNext}
-                                className={`absolute right-6 top-1/2 -translate-y-1/2 p-3 rounded-full glass-panel z-20 transition-all ${canGoNext
+                                className={`p-3 md:p-4 rounded-full glass-panel transition-all pointer-events-auto ${canGoNext
                                     ? 'hover:bg-white/20 text-white hover:scale-110'
                                     : 'opacity-30 cursor-not-allowed text-white/30'
                                     }`}
@@ -82,6 +96,26 @@ const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
                             >
                                 <ChevronRight size={24} />
                             </button>
+                        </div>
+
+                        {/* Modal Content */}
+                        <motion.div
+                            layoutId={`card-${selectedId}`}
+                            className="w-full h-full sm:w-[calc(100%-120px)] md:w-[calc(100%-160px)] sm:h-auto sm:max-w-5xl sm:aspect-[16/9] bg-void-surface sm:rounded-3xl border-0 sm:border border-white/10 overflow-hidden pointer-events-auto flex flex-col relative shadow-2xl shadow-black"
+                        >
+                            {/* Header Bar - Title + Close + CTAs slot */}
+                            <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-3 bg-black/40 border-b border-white/10 shrink-0">
+                                <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                                    <span className="text-white/40 text-xs font-mono shrink-0">{String(selectedId + 1).padStart(2, '0')}</span>
+                                    <h2 className="text-white font-medium text-sm sm:text-base truncate">{currentTitle}</h2>
+                                </div>
+                                <button
+                                    onClick={onClose}
+                                    className="p-2 rounded-full hover:bg-white/10 text-white/50 hover:text-white transition-colors shrink-0 ml-2"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
 
                             {/* Canvas Area (The Stage) */}
                             <div className="flex-1 flex items-center justify-center bg-[#0A0A0A] relative overflow-hidden">
@@ -133,22 +167,32 @@ const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
                                     )}
                                 </div>
                             </div>
-
-                            {/* Controls Toolbar - Hidden for now
-                            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-1 p-1.5 rounded-full glass-panel z-20">
-                                <button className="p-3 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors" title="Reload">
-                                    <RefreshCw size={18} />
-                                </button>
-                                <div className="w-[1px] h-4 bg-white/10 mx-1" />
-                                <button className="p-3 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors" title="View Code">
-                                    <Code size={18} />
-                                </button>
-                                <button className="p-3 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition-colors" title="Copy">
-                                    <Copy size={18} />
-                                </button>
-                            </div>
-                            */}
                         </motion.div>
+
+                        {/* Mobile Bottom Navigation - Outside Modal */}
+                        <div className="flex sm:hidden items-center justify-center gap-4 py-4 pointer-events-auto safe-bottom">
+                            <button
+                                onClick={handlePrev}
+                                disabled={!canGoPrev}
+                                className={`p-4 rounded-full glass-panel transition-all ${canGoPrev
+                                    ? 'active:bg-white/20 text-white'
+                                    : 'opacity-30 text-white/30'
+                                    }`}
+                            >
+                                <ChevronLeft size={24} />
+                            </button>
+                            <span className="text-white/40 text-sm font-mono min-w-[60px] text-center">{selectedId + 1} / {totalItems}</span>
+                            <button
+                                onClick={handleNext}
+                                disabled={!canGoNext}
+                                className={`p-4 rounded-full glass-panel transition-all ${canGoNext
+                                    ? 'active:bg-white/20 text-white'
+                                    : 'opacity-30 text-white/30'
+                                    }`}
+                            >
+                                <ChevronRight size={24} />
+                            </button>
+                        </div>
                     </div>
                 </>
             )}

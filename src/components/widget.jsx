@@ -8,22 +8,22 @@ const PROFILES = [
         id: 1,
         name: "Wired",
         sub: "Project",
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop",
-        bg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1920&auto=format&fit=crop"
+        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop",
+        bg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1920&auto=format&fit=crop"
     },
     {
         id: 2,
         name: "Niek Roosen",
         sub: "Project",
-        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1000&auto=format&fit=crop",
-        bg: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1920&auto=format&fit=crop"
+        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
+        bg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1920&auto=format&fit=crop"
     },
     {
         id: 3,
         name: "Nina Warink",
         sub: "Next",
-        image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1000&auto=format&fit=crop",
-        bg: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1920&auto=format&fit=crop"
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop",
+        bg: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1920&auto=format&fit=crop"
     }
 ];
 
@@ -39,8 +39,17 @@ export default function PixelPerfectWidget() {
     // CHANGED: Default to 1.0 (Normal scale) instead of 0.5 (Half size)
     const [sliderValue, setSliderValue] = useState(1.0);
     const [isHovered, setIsHovered] = useState(false);
+    const [imageError, setImageError] = useState(false);
+
+    // NEW state for avatar error
+    const [avatarError, setAvatarError] = useState(false);
 
     const activeProfile = PROFILES[currentIndex];
+
+    // Reset avatar error when profile changes
+    useEffect(() => {
+        setAvatarError(false);
+    }, [currentIndex]);
 
     // NEW: Reset zoom when switching profiles or closing the widget
     useEffect(() => {
@@ -48,6 +57,11 @@ export default function PixelPerfectWidget() {
             setSliderValue(1.0);
         }
     }, [currentIndex, isExpanded]);
+
+    // Reset image error when profile changes
+    useEffect(() => {
+        setImageError(false);
+    }, [currentIndex]);
 
     const handleNext = (e) => {
         e.stopPropagation();
@@ -64,28 +78,39 @@ export default function PixelPerfectWidget() {
 
             {/* --- Background Layer --- */}
             <AnimatePresence mode='popLayout'>
-                <motion.img
-                    key={activeProfile.id}
-                    src={activeProfile.bg}
-                    initial={{ opacity: 0, scale: 1.2 }}
+                {!imageError ? (
+                    <motion.img
+                        key={activeProfile.id}
+                        src={activeProfile.bg}
+                        onError={() => setImageError(true)}
+                        initial={{ opacity: 0, scale: 1.2 }}
 
-                    // UPDATED: Bind scale to sliderValue
-                    animate={{
-                        opacity: 1,
-                        scale: sliderValue
-                    }}
+                        // UPDATED: Bind scale to sliderValue
+                        animate={{
+                            opacity: 1,
+                            scale: sliderValue
+                        }}
 
-                    exit={{ opacity: 0 }}
-                    // UPDATED: Use specific zoom transition
-                    transition={ZOOM_TRANSITION}
-                    className="absolute inset-0 w-full h-full object-cover opacity-80"
-                    style={{ originX: 0.5, originY: 0.5 }} // Ensure zoom happens from center
-                />
+                        exit={{ opacity: 0 }}
+                        // UPDATED: Use specific zoom transition
+                        transition={ZOOM_TRANSITION}
+                        className="absolute inset-0 w-full h-full object-cover opacity-80"
+                        style={{ originX: 0.5, originY: 0.5 }} // Ensure zoom happens from center
+                    />
+                ) : (
+                    <motion.div
+                        key={`fallback-${activeProfile.id}`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="absolute inset-0 bg-gradient-to-br from-purple-900/50 via-blue-900/50 to-teal-900/50"
+                    />
+                )}
             </AnimatePresence>
 
 
             {/* --- Main UI Container --- */}
-            <div className="absolute inset-0 flex items-center justify-center z-10">
+            <div className="absolute inset-0 flex items-center justify-center z-10 px-4">
 
                 {/* The Widget Pill */}
                 <motion.div
@@ -94,9 +119,9 @@ export default function PixelPerfectWidget() {
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}
                     className={`relative flex items-center bg-black/80 backdrop-blur-md rounded-full shadow-2xl overflow-visible
-            ${isExpanded ? 'h-16 pl-2 pr-2' : 'h-14 cursor-pointer'} 
+            ${isExpanded ? 'h-14 sm:h-16 pl-2 pr-2' : 'h-12 sm:h-14 cursor-pointer'} 
           `}
-                    style={{ minWidth: isExpanded ? 320 : 180 }} // Base widths
+                    style={{ minWidth: isExpanded ? 'min(320px, calc(100vw - 48px))' : 'min(180px, calc(100vw - 48px))' }}
                     onClick={() => !isExpanded && setIsExpanded(true)}
                 >
 
@@ -121,11 +146,21 @@ export default function PixelPerfectWidget() {
 
                             {/* Profile Info */}
                             <div className="flex items-center gap-3 mx-2">
-                                <motion.img
-                                    layoutId="avatar"
-                                    src={activeProfile.image}
-                                    className="w-8 h-8 rounded-full object-cover border border-white/20"
-                                />
+                                {!avatarError ? (
+                                    <motion.img
+                                        layoutId="avatar"
+                                        src={activeProfile.image}
+                                        onError={() => setAvatarError(true)}
+                                        className="w-8 h-8 rounded-full object-cover border border-white/20"
+                                    />
+                                ) : (
+                                    <motion.div
+                                        layoutId="avatar"
+                                        className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center border border-white/20"
+                                    >
+                                        <User size={14} className="text-white/70" />
+                                    </motion.div>
+                                )}
                                 <motion.div layoutId="text-content" className="flex flex-col items-start min-w-[80px]">
                                     <span className="text-[10px] uppercase tracking-wider text-white/50 leading-none mb-0.5">{activeProfile.sub}</span>
                                     <span className="text-sm font-medium leading-none">{activeProfile.name}</span>
@@ -155,11 +190,20 @@ export default function PixelPerfectWidget() {
                             className="flex items-center w-full gap-4 px-2"
                         >
                             {/* Mini Avatar on left */}
-                            <motion.img
-                                layoutId="avatar"
-                                src={activeProfile.image}
-                                className="w-8 h-8 rounded-full object-cover opacity-80"
-                            />
+                            {!avatarError ? (
+                                <motion.img
+                                    layoutId="avatar"
+                                    src={activeProfile.image}
+                                    className="w-8 h-8 rounded-full object-cover opacity-80"
+                                />
+                            ) : (
+                                <motion.div
+                                    layoutId="avatar"
+                                    className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center opacity-80"
+                                >
+                                    <User size={14} className="text-white/70" />
+                                </motion.div>
+                            )}
 
                             {/* Custom Slider Track */}
                             <div className="flex-1 relative h-10 flex items-center group">

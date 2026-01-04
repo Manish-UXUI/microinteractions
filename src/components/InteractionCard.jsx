@@ -93,10 +93,10 @@ const InteractionCard = ({ onClick, title, type, id, thumbnail, children }) => {
             <div className="absolute inset-0 border border-white/0 group-hover:border-white/20 rounded-3xl transition-colors duration-300 pointer-events-none" />
 
             {/* Metadata */}
-            <div className="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 ease-out w-full z-10">
-                <div className="flex items-center justify-between">
-                    <span className="text-white font-bold text-lg tracking-tight drop-shadow-lg">{title}</span>
-                    <span className="px-2 py-1 rounded-full bg-white/10 text-[10px] text-white/80 uppercase tracking-wider border border-white/5 backdrop-blur-md">{type}</span>
+            <div className="absolute bottom-0 left-0 p-4 sm:p-6 translate-y-2 sm:translate-y-4 group-hover:translate-y-0 transition-transform duration-300 ease-out w-full z-10">
+                <div className="flex items-center justify-between gap-2">
+                    <span className="text-white font-bold text-base sm:text-lg tracking-tight drop-shadow-lg line-clamp-1">{title}</span>
+                    <span className="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full bg-white/10 text-[8px] sm:text-[10px] text-white/80 uppercase tracking-wider border border-white/5 backdrop-blur-md shrink-0">{type}</span>
                 </div>
             </div>
         </motion.div>

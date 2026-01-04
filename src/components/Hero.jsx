@@ -43,18 +43,18 @@ const Typewriter = ({ text, delay = 0, speed = 0.05, className }) => {
 
 const Hero = () => {
     return (
-        <section className="relative w-full min-h-[50vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <section className="relative w-full min-h-[40vh] sm:min-h-[50vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 overflow-hidden pt-8 sm:pt-0">
 
             {/* --- AMBIENT BACKGROUND EFFECTS --- */}
 
             {/* Spotlight / Stage Light - Creates depth and draws eye to title */}
             <div
-                className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-white/5 blur-[120px] rounded-full pointer-events-none opacity-50 mix-blend-screen"
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] sm:w-[600px] md:w-[800px] h-[200px] sm:h-[300px] md:h-[400px] bg-white/5 blur-[80px] sm:blur-[100px] md:blur-[120px] rounded-full pointer-events-none opacity-50 mix-blend-screen"
             />
 
             {/* Secondary ambient glow for more depth */}
             <div
-                className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gradient-to-b from-white/[0.03] to-transparent blur-[80px] rounded-full pointer-events-none"
+                className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[300px] sm:w-[400px] md:w-[500px] h-[200px] sm:h-[250px] md:h-[300px] bg-gradient-to-b from-white/[0.03] to-transparent blur-[60px] sm:blur-[70px] md:blur-[80px] rounded-full pointer-events-none"
             />
 
             {/* Subtle Grain Texture - Film/high-end paper aesthetic */}
@@ -66,15 +66,14 @@ const Hero = () => {
             />
 
             {/* --- MAIN CONTENT --- */}
-            <div className="relative z-10 flex flex-col items-center mt-8">
+            <div className="relative z-10 flex flex-col items-center mt-4 sm:mt-8">
 
-                {/* Release Badge - Modern SaaS trend */}
                 {/* Release Badge - Modern SaaS trend */}
                 <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 2.5 }}
-                    className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-white/60 mb-6 hover:bg-white/[0.08] hover:border-white/15 transition-all duration-300 cursor-pointer"
+                    className="group inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[10px] sm:text-[11px] font-medium text-white/60 mb-4 sm:mb-6 hover:bg-white/[0.08] hover:border-white/15 transition-all duration-300 cursor-pointer"
                 >
                     <Sparkles size={10} className="text-yellow-300/80" />
                     <span>v2.0: Agentic Flows Added</span>
@@ -82,7 +81,7 @@ const Hero = () => {
                 </motion.div>
 
                 {/* Hero Title - Gradient Typewriter */}
-                <h1 className="text-6xl md:text-8xl font-bold tracking-[-0.03em] mb-4">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-[-0.03em] mb-3 sm:mb-4 px-2">
                     <span className="bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
                         <Typewriter text="Motion Primitives." delay={0.1} />
                     </span>
@@ -90,15 +89,20 @@ const Hero = () => {
 
                 {/* Subtitle - Word-based reveal */}
                 <motion.div
-                    className="text-lg md:text-xl text-white/40 max-w-xl font-light leading-relaxed flex flex-col items-center gap-1"
+                    className="text-sm sm:text-base md:text-lg lg:text-xl text-white/40 max-w-[90%] sm:max-w-xl font-light leading-relaxed flex flex-col items-center gap-0.5 sm:gap-1 px-2"
                 >
                     <Typewriter text="A curated museum of high-fidelity UI patterns." delay={1.0} speed={0.015} />
-                    <Typewriter text="Built with Framer Motion for the next generation of web apps." delay={1.8} speed={0.015} />
+                    <span className="hidden sm:block">
+                        <Typewriter text="Built with Framer Motion for the next generation of web apps." delay={1.8} speed={0.015} />
+                    </span>
+                    <span className="block sm:hidden">
+                        <Typewriter text="Built with Framer Motion." delay={1.8} speed={0.015} />
+                    </span>
                 </motion.div>
             </div>
 
             {/* Subtle bottom fade for smooth transition to content */}
-            <div className="absolute bottom-0 w-full h-24 bg-gradient-to-t from-void to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 w-full h-16 sm:h-24 bg-gradient-to-t from-void to-transparent pointer-events-none" />
         </section>
     );
 };

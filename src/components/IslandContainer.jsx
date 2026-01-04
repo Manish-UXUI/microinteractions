@@ -190,29 +190,29 @@ export default function DynamicIslandContainer() {
 
 
             {/* --- DEBUG CONTROLS (Floating at bottom) --- */}
-            <div className="absolute bottom-12 flex gap-3 p-2 rounded-full glass-panel z-50">
+            <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 flex gap-1 sm:gap-3 p-1.5 sm:p-2 rounded-full glass-panel z-50">
                 <ControlButton
                     isActive={mode === STATES.IDLE}
                     onClick={() => setMode(STATES.IDLE)}
-                    icon={<Smartphone size={18} />}
+                    icon={<Smartphone size={16} className="sm:w-[18px] sm:h-[18px]" />}
                     label="Idle"
                 />
                 <ControlButton
                     isActive={mode === STATES.NOTIFICATION}
                     onClick={() => setMode(STATES.NOTIFICATION)}
-                    icon={<Bell size={18} />}
+                    icon={<Bell size={16} className="sm:w-[18px] sm:h-[18px]" />}
                     label="Notify"
                 />
                 <ControlButton
                     isActive={mode === STATES.CALL}
                     onClick={() => setMode(STATES.CALL)}
-                    icon={<Phone size={18} />}
+                    icon={<Phone size={16} className="sm:w-[18px] sm:h-[18px]" />}
                     label="Call"
                 />
                 <ControlButton
                     isActive={mode === STATES.MUSIC}
                     onClick={() => setMode(STATES.MUSIC)}
-                    icon={<Music size={18} />}
+                    icon={<Music size={16} className="sm:w-[18px] sm:h-[18px]" />}
                     label="Music"
                 />
             </div>
@@ -221,18 +221,19 @@ export default function DynamicIslandContainer() {
     );
 }
 
-// Helper for the bottom buttons
+// Helper for the bottom buttons - responsive with icon-only on mobile
 function ControlButton({ icon, label, onClick, isActive }) {
     return (
         <button
             onClick={onClick}
             className={`
-                flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium font-mono uppercase tracking-wide transition-all
+                flex items-center justify-center gap-0 sm:gap-2 px-3 sm:px-4 py-2 rounded-full text-xs font-medium font-mono uppercase tracking-wide transition-all
                 ${isActive ? 'bg-white text-black' : 'hover:bg-white/10 text-white/40'}
             `}
         >
             {icon}
-            <span>{label}</span>
+            <span className="hidden sm:inline">{label}</span>
         </button>
     )
 }
+
