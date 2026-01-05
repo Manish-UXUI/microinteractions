@@ -17,7 +17,7 @@ import GhostwriterAgent from './GhostwriterAgent';
 import MorphingOmniSearch from './MorphingOmniSearch';
 import AiDesignReviewer from './AiDesignReviewer';
 import AgentPersonaDeck from './AgentPersonaDeck';
-import SentientCore from './SentientCore';
+import AiChatInput from './AiChatInput';
 
 // Item titles for the header
 const ITEM_TITLES = [
@@ -37,7 +37,7 @@ const ITEM_TITLES = [
     'Morphing Omni-Search',
     'AI Design Reviewer',
     'Persona Deck',
-    'Sentient Core'
+    'AI Chat Input'
 ];
 
 const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
@@ -156,7 +156,7 @@ const StageModal = ({ selectedId, onClose, onNavigate, totalItems = 17 }) => {
                                     ) : selectedId === 15 ? (
                                         <AgentPersonaDeck />
                                     ) : selectedId === 16 ? (
-                                        <SentientCore />
+                                        <AiChatInput onSendMessage={(data) => console.log('Message sent:', data)} />
                                     ) : (
                                         <div className="flex flex-col items-center gap-4">
                                             <div className="w-32 h-32 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">

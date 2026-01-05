@@ -8,8 +8,8 @@ const letterVariants = {
 };
 
 const Typewriter = ({ text, delay = 0, speed = 0.05, className }) => {
-    // Split text into characters
-    const characters = Array.from(text);
+    // Split text into words to prevent breaking words across lines
+    const words = text.split(' ');
 
     const container = {
         hidden: { opacity: 0 },
@@ -20,30 +20,43 @@ const Typewriter = ({ text, delay = 0, speed = 0.05, className }) => {
     };
 
     return (
-        <motion.div
+        <motion.span
             style={{ display: 'inline-block' }}
             variants={container}
             initial="hidden"
             animate="visible"
             className={className}
         >
-            {characters.map((char, index) => (
-                <motion.span
-                    variants={letterVariants}
-                    key={index}
-                    style={{ display: 'inline-block', whiteSpace: 'pre' }}
-                    transition={{ type: "spring", damping: 12, stiffness: 100 }}
-                >
-                    {char}
-                </motion.span>
+            {words.map((word, wordIndex) => (
+                <span key={wordIndex} style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+                    {Array.from(word).map((char, charIndex) => (
+                        <motion.span
+                            variants={letterVariants}
+                            key={charIndex}
+                            style={{ display: 'inline-block' }}
+                            transition={{ type: "spring", damping: 12, stiffness: 100 }}
+                        >
+                            {char}
+                        </motion.span>
+                    ))}
+                    {/* Add space after word if it's not the last word */}
+                    {wordIndex < words.length - 1 && (
+                        <motion.span
+                            variants={letterVariants}
+                            style={{ display: 'inline-block' }}
+                        >
+                            &nbsp;
+                        </motion.span>
+                    )}
+                </span>
             ))}
-        </motion.div>
+        </motion.span>
     );
 };
 
 const Hero = () => {
     return (
-        <section className="relative w-full min-h-[40vh] sm:min-h-[50vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 overflow-hidden pt-8 sm:pt-0">
+        <section className="relative w-full min-h-[40vh] sm:min-h-[50vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 overflow-hidden">
 
             {/* --- AMBIENT BACKGROUND EFFECTS --- */}
 
@@ -66,7 +79,7 @@ const Hero = () => {
             />
 
             {/* --- MAIN CONTENT --- */}
-            <div className="relative z-10 flex flex-col items-center mt-4 sm:mt-8">
+            <div className="relative z-10 flex flex-col items-center mt-0 sm:mt-0">
 
                 {/* Release Badge - Modern SaaS trend */}
                 <motion.div
@@ -81,7 +94,7 @@ const Hero = () => {
                 </motion.div>
 
                 {/* Hero Title - Gradient Typewriter */}
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-[-0.03em] mb-3 sm:mb-4 px-2">
+                <h1 className="text-3xl min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-[-0.03em] mb-3 sm:mb-4 px-2">
                     <span className="bg-gradient-to-b from-white via-white/90 to-white/50 bg-clip-text text-transparent">
                         <Typewriter text="Motion Primitives." delay={0.1} />
                     </span>
@@ -89,15 +102,12 @@ const Hero = () => {
 
                 {/* Subtitle - Word-based reveal */}
                 <motion.div
-                    className="text-sm sm:text-base md:text-lg lg:text-xl text-white/40 max-w-[90%] sm:max-w-xl font-light leading-relaxed flex flex-col items-center gap-0.5 sm:gap-1 px-2"
+                    className="text-sm sm:text-base md:text-lg lg:text-xl text-white/40 max-w-[90%] sm:max-w-2xl font-light leading-relaxed flex flex-col items-center gap-0.5 sm:gap-1 px-2"
                 >
                     <Typewriter text="A curated museum of high-fidelity UI patterns." delay={1.0} speed={0.015} />
-                    <span className="hidden sm:block">
+                    <div className="max-w-[300px] sm:max-w-none">
                         <Typewriter text="Built with Framer Motion for the next generation of web apps." delay={1.8} speed={0.015} />
-                    </span>
-                    <span className="block sm:hidden">
-                        <Typewriter text="Built with Framer Motion." delay={1.8} speed={0.015} />
-                    </span>
+                    </div>
                 </motion.div>
             </div>
 

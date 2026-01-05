@@ -101,9 +101,9 @@ const interactions = [
     },
     {
         id: 16,
-        title: 'Sentient Core',
-        type: 'AGENT',
-        thumbnail: '/thumbnails/sentient_core.png'
+        title: 'AI Chat Input',
+        type: 'CHAT',
+        thumbnail: 'https://images.unsplash.com/photo-1676299081847-824916de030a?q=80&w=1920&auto=format&fit=crop'
     },
 ];
 
@@ -365,13 +365,15 @@ const Grid = ({ onSelect, activeCategory }) => {
                                     )}
                                     {item.id === 16 && (
                                         <div className="flex items-center justify-center h-full">
-                                            <div className="relative w-24 h-24 flex items-center justify-center">
-                                                <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-gray-700 to-black animate-spin-slow opacity-80 backdrop-blur-sm" />
-                                                <div className="absolute inset-0 flex items-center justify-center">
-                                                    <div className="w-8 h-8 rounded-full bg-purple-500/30 blur-md animate-pulse" />
+                                            <div className="flex flex-col gap-2 w-4/5">
+                                                <div className="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-[#0F0F0F] border border-white/10">
+                                                    <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-white/40 text-[10px]">+</div>
+                                                    <div className="flex-1 h-1 bg-white/10 rounded-full" />
+                                                    <div className="w-5 h-5 rounded bg-white flex items-center justify-center text-black text-[8px]">↑</div>
                                                 </div>
-                                                <div className="absolute inset-0 flex items-center justify-center">
-                                                    <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                                                <div className="flex justify-center gap-2">
+                                                    <div className="w-6 h-6 rounded bg-white/5 border border-white/10" />
+                                                    <div className="w-6 h-6 rounded bg-white/5 border border-white/10" />
                                                 </div>
                                             </div>
                                         </div>
